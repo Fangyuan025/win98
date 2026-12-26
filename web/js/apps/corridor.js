@@ -12,11 +12,11 @@ W98.Apps = W98.Apps || {};
         "#P....#....A...#",
         "#.##..#..####..#",
         "#.#E..#........#",
-        "#.#...####..#..#",
+        "#.#...###...#..#",
         "#.####....#.#E.#",
         "#......M..#.#..#",
         "###.####..#.##%#",
-        "#...#..E..#..%X%",
+        "#...#..E..#...X%",
         "#.M.#..####..%%%",
         "################"
       ]
@@ -33,7 +33,7 @@ W98.Apps = W98.Apps || {};
         "===.=..=.====M.=",
         "=A..=..........=",
         "=.====.===.==.%=",
-        "=......=E...M%X%",
+        "=......=E...M.X%",
         "================"
       ]
     },
@@ -49,7 +49,7 @@ W98.Apps = W98.Apps || {};
         "%......EM.%.%%.%",
         "%.%%%%%%%%%...E%",
         "%.A..M....%%%.=%",
-        "%%%%%%%.E....%X%",
+        "%%%%%%%.E.....X%",
         "%%%%%%%%%%%%%%%%"
       ]
     }
@@ -502,7 +502,7 @@ W98.Apps = W98.Apps || {};
       /* regression hook */
       win._fps = {
         map: () => map.map(r => r.join("")),
-        state: () => ({ px: px2, py: py2, ang, hp, ammo, level, kills, enemies: enemies.filter(e2 => e2.hp > 0).length, foes: enemies.filter(e2 => e2.hp > 0).map(e2 => ({ x: e2.x, y: e2.y })), over, won }),
+        state: () => ({ px: px2, py: py2, ang, hp, ammo, level, kills, enemies: enemies.filter(e2 => e2.hp > 0).length, pickups: pickups.map(p => ({ x: p.x, y: p.y, kind: p.kind })), secs: ((Date.now() - startAt) / 1000) | 0, foes: enemies.filter(e2 => e2.hp > 0).map(e2 => ({ x: e2.x, y: e2.y })), over, won }),
         warp: (nx, ny) => { px2 = nx; py2 = ny; },
         turn: (a) => { ang = a; },
         shoot,

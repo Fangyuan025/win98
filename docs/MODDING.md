@@ -30,7 +30,7 @@ including your new program, runs fine in a plain browser.
 
 | Path | What |
 |---|---|
-| `web/index.html` | Loads every script, in order, with a `?v=N` cache-buster |
+| `web/index.html` | The ordered list of scripts, and the one `?v=N` cache-buster |
 | `web/js/wm.js` | Window manager — `WM.create()`, dialogs, `WM.msgbox()` |
 | `web/js/desktop.js` | Desktop icons, `W98.launch()`, Open With, app registry home |
 | `web/js/taskbar.js` | Start menu tree, task buttons, tray, clock |
@@ -39,7 +39,10 @@ including your new program, runs fine in a plain browser.
 | `web/js/sound.js` | Beeps of the era (`Sound.play`) |
 | `web/js/icons.js` + `iconart.js` | Procedural 32×32 icon artwork |
 | `web/js/i18n.js` | English / Traditional Chinese layer (`W98.tr`) |
-| `web/js/autopilot.js` | BOB, the ghost user |
+| `web/js/autopilot.js` | BOB's body: the hand, the eyes, typing, the loop |
+| `web/js/bob-mind.js` | BOB's memory, mood, plans and everything he writes |
+| `web/js/bob-brains.js` | How he decides: pure functions, no DOM |
+| `web/js/bob-skills.js` | What he can do, one `teach()` per skill |
 | `web/js/events.js` | Random era events (blue screens, chain mail…) |
 | `web/js/apps/*.js` | One file per program — your app goes here |
 | `native/main.swift` | The macOS shell; you rarely need to touch it |
@@ -108,12 +111,16 @@ W98.Apps.fortune = {
 };
 ```
 
-Then register the script in `web/index.html` next to the other apps —
-**and bump the `?v=` number on every script line** (a single global version):
+Then register it in `web/index.html`: add the path to the list of scripts there
+(after the core files, next to the other apps) and bump the one `?v=` number
+above the list, so nobody runs a stale copy:
 
-```html
-<script src="js/apps/fortune.js?v=115"></script>
+```js
+"js/apps/worm.js", "js/apps/fortune.js", "js/apps/thunder.js",
 ```
+
+Do not add a separate `<script>` tag: the list is loaded in order, and a tag of
+your own would run before `W98` exists.
 
 That's it. `W98.launch("fortune")` from the browser console proves it works.
 
@@ -176,18 +183,42 @@ All artwork must be original — that is what keeps this repo distributable.
 
 ## 6. Teach BOB to use it (optional)
 
-Autopilot's universal explorer already opens unfamiliar programs, wiggles their
-controls and closes them politely. To include yours in that rotation, add its id
-to `GENERIC_APPS` in `web/js/autopilot.js`. For a real skill (like the game
-brains), follow the house pattern:
+BOB already pokes at programs he does not know. To put yours in that rotation, add
+its id to `ODD` in `web/js/bob-skills.js`. To teach him properly, call `teach()`;
+it works from your own app file too, as long as that loads after `bob-skills.js`:
 
-- **Eyes**: expose read-only state on the window before `return win;` —
-  `win._fortune = { state: () => ({ asked }) };`
-- **Hands**: BOB acts through the same DOM your user clicks — buttons, cards,
-  key events — never by calling your internal functions to mutate state.
-- Add an `act` function in `autopilot.js` and register it in `ACTIVITIES`.
-- Verify with the built-in harness from the browser console:
-  `await W98.Autopilot._solo("fortune", true)`.
+```js
+const { open, click, sleep, say, Mind, rnd, closeWin } = W98.Autopilot.kit;
+W98.Autopilot.teach("fortune", {
+  minutes: 1,                                  // how long he happily keeps at it
+  run: async () => {
+    const w = await open("fortune");           // desktop icon, Start menu or Run
+    if (!w) return;
+    for (let i = 0; i < 3; i++) {
+      await click(w.el.querySelector(".btn"));
+      await sleep(rnd(1200, 2600));            // he reads it
+    }
+    say("the orb knows things");               // shown under the banner
+    Mind.note("fortune", "did");
+    await closeWin(w);
+  }
+});
+```
+
+House rules for a skill:
+
+- **Eyes**: he may look at the DOM, or at read-only state you expose on the window
+  (`win._fortune = { state: () => ({ asked }) };`). Expose only what a person
+  could see on the screen: no face-down cards, no hidden mines.
+- **Hands**: act through `kit` (`click`, `drag`, `type`, `hold`, `menu`), never by
+  calling your program's functions. The kit clicks whatever is really under the
+  cursor, so a covered button cannot be pressed, and `ESC` can stop him mid-move.
+- **Brain**: if a decision is hard, make it a pure function in `bob-brains.js`. Then
+  you can test it over hundreds of positions in Node instead of trusting one game.
+- **Patience**: check `tired()` at a natural stopping point and wrap up.
+- **Results**: report games with `Mind.played(id, { won, score, unit })`. That is
+  what feeds his records, his mood, his diary and what he tells Dave.
+- Try it from the browser console, at normal speed: `await W98.Autopilot._solo("fortune")`.
 
 ## 7. Before you open a PR
 
@@ -232,7 +263,7 @@ python3 devserver.py        # 在 http://localhost:8098 提供 web/
 
 | 路徑 | 內容 |
 |---|---|
-| `web/index.html` | 依序載入所有腳本，帶 `?v=N` 快取破壞參數 |
+| `web/index.html` | 腳本的載入清單（依序），以及唯一的 `?v=N` 快取破壞參數 |
 | `web/js/wm.js` | 視窗管理 — `WM.create()`、對話方塊、`WM.msgbox()` |
 | `web/js/desktop.js` | 桌面圖示、`W98.launch()`、開啟方式、應用程式註冊表 |
 | `web/js/taskbar.js` | 開始選單樹、工作列按鈕、系統匣、時鐘 |
@@ -241,7 +272,10 @@ python3 devserver.py        # 在 http://localhost:8098 提供 web/
 | `web/js/sound.js` | 時代音效（`Sound.play`） |
 | `web/js/icons.js` + `iconart.js` | 程序化 32×32 圖示繪製 |
 | `web/js/i18n.js` | 英文／繁體中文層（`W98.tr`） |
-| `web/js/autopilot.js` | 幽靈使用者 BOB |
+| `web/js/autopilot.js` | BOB 的身體：手、眼睛、打字、主迴圈 |
+| `web/js/bob-mind.js` | BOB 的記憶、心情、計畫，以及他寫的一切 |
+| `web/js/bob-brains.js` | 他怎麼做決定：純函式，不碰 DOM |
+| `web/js/bob-skills.js` | 他會做什麼，一個技能一個 `teach()` |
 | `web/js/events.js` | 隨機時代事件（藍畫面、連鎖信…） |
 | `web/js/apps/*.js` | 一個程式一個檔案 — 你的應用程式放這裡 |
 | `native/main.swift` | macOS 外殼；很少需要動它 |
@@ -256,9 +290,9 @@ python3 devserver.py        # 在 http://localhost:8098 提供 web/
   表示只允許一個實例，重複啟動會聚焦既有視窗。
 - `launch()` 用 `WM.create(opts)` 建視窗、把 UI 塞進 `win.body`、
   最後 `return win;`（慣例）。
-- 在 `web/index.html` 加一行
-  `<script src="js/apps/fortune.js?v=115"></script>`，
-  並**把所有腳本行的 `?v=` 一起加一號**（全域單一版本號）。
+- 在 `web/index.html` 的腳本清單裡加上路徑（放在核心檔案之後、其他應用程式旁邊），例如
+  `"js/apps/worm.js", "js/apps/fortune.js",`，並把清單上方唯一的 `?v=` 加一號。
+  **不要**另外加 `<script>` 標籤：清單是依序載入的，自己加的標籤會在 `W98` 出現之前就執行。
 - 瀏覽器主控台執行 `W98.launch("fortune")` 驗證。
 
 ### 視窗管理速覽
@@ -309,17 +343,21 @@ if (!FS.exists(FS.DESKTOP + "/Fortune 98.lnk"))
 
 ## 6. 教 BOB 使用它（可選）
 
-Autopilot 的通用探索器本來就會打開陌生程式、撥弄控制項、然後禮貌地關掉。
-要把你的程式加入輪替，把 id 加進 `web/js/autopilot.js` 的 `GENERIC_APPS`。
-想寫真正的技能（像遊戲大腦那樣），照家規來：
+BOB 本來就會去玩他不認識的程式。要加入輪替，把 id 加進 `web/js/bob-skills.js` 的 `ODD`。
+想好好教他，就呼叫 `W98.Autopilot.teach(id, { minutes, run })`，完整範例見英文版 §6
+（也可以寫在你自己的程式檔裡，只要載入順序在 `bob-skills.js` 之後）。技能的家規：
 
-- **眼睛**：在 `return win;` 前掛唯讀狀態 ——
-  `win._fortune = { state: () => ({ asked }) };`
-- **手**：BOB 只透過使用者也在點的 DOM 行動 —— 按鈕、卡牌、鍵盤事件 ——
-  絕不直接呼叫你的內部函式改狀態。
-- 在 `autopilot.js` 加 `act` 函式並註冊進 `ACTIVITIES`。
-- 用內建測試工具驗證（瀏覽器主控台）：
-  `await W98.Autopilot._solo("fortune", true)`。
+- **眼睛**：可以看 DOM，或看你掛在視窗上的唯讀狀態
+  （`win._fortune = { state: () => ({ asked }) };`）。只暴露螢幕上看得到的東西：
+  蓋著的牌、還沒翻的地雷都不行。
+- **手**：一律透過 `kit`（`click`、`drag`、`type`、`hold`、`menu`）行動，絕不直接呼叫
+  你的程式函式。`kit` 點的是游標底下真正的東西，被擋住的按鈕按不到，`ESC` 也能隨時打斷他。
+- **大腦**：決策困難的話，寫成 `bob-brains.js` 裡的純函式，就能在 Node 裡跑幾百局驗證，
+  而不是靠一局的運氣。
+- **耐心**：在自然的停頓點檢查 `tired()`，然後收尾。
+- **結果**：遊戲用 `Mind.played(id, { won, score, unit })` 回報。他的紀錄、心情、日記，
+  還有跟 Dave 炫耀的內容都從這裡來。
+- 在瀏覽器主控台以正常速度測試：`await W98.Autopilot._solo("fortune")`。
 
 ## 7. 開 PR 之前
 

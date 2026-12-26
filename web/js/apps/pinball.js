@@ -331,6 +331,7 @@ W98.Apps.pinball = {
       ballAt: () => [ball.x, ball.y],
       place: (px, py) => { ball.x = px; ball.y = py; ball.vx = 0; ball.vy = -1; },
       ballsLeft: () => balls,
+      score: () => score, over: () => over,
       kick: (kx, ky) => { ball.vx = kx; ball.vy = ky; },
       dbg: () => ({ charge, charging, vx: ball.vx, vy: ball.vy })
     };

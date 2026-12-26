@@ -191,7 +191,7 @@ W98.Apps.stackz = {
 
     newGame();
     setTimeout(() => win.el.focus(), 80);
-    win._stk = { state: () => ({ grid, piece, px: px2, py: py2, state, lines, score }),
+    win._stk = { state: () => ({ grid, piece, next, px: px2, py: py2, state, lines, score, level }),
       collide: (x, y, s) => collide(x, y, s) };
     return win;
   }

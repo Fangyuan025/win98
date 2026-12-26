@@ -37,7 +37,7 @@ dependencies — the whole OS is hand-written HTML/CSS/JS inside a Swift + WKWeb
 | **Software** | Office suite, WordPad with a cat assistant, spreadsheet with live formulas, Paint, PhotoGoo warping toy, Composer 98 step sequencer, MegaAmp, SurrealPlayer (it rebuffers, always), print pipeline with a spooler and one perpetually jammed printer |
 | **Games** | Minesweeper, Solitaire, FreeCell, Hearts, pinball with multiball, a ski game with a hungry legend, **CORRIDOR 98** (a software-rendered raycasting FPS), Thunder Wing 98 (a vertical-scrolling shooter with power chips and bosses), Stackz, and DOS-mode SNAKE, GORILLA, and a working QBasic interpreter |
 | **Claude Desktop 98** | An AI assistant back-ported 27 years: launches programs, does math, reads and writes real files, searches the tiny web, and streams replies at a proud 28.8k |
-| **Autopilot 98** | Hand the machine to BOB, a ghost user with a drifting cursor and 29 expert skills. He wins Minesweeper by deduction, banks Spider runs, plans FreeCell two moves deep, clears Stackz lines, hunts the Corridor goo by pathfinding — and writes letters with typos he then regrets. Press ESC to take the computer back |
+| **Autopilot 98** | Hand the machine to BOB, a ghost user with a memory. He sits down with a short list of things to do, opens programs the way people did (desktop icon, Start menu, Run box), and lets one thing lead to another: a good game gets bragged about to Dave, a lost one ends up in his diary, and Mom reminds him to answer Aunt Carol. He remembers his records between sessions, gets tired of games he keeps losing, and thinks out loud under the banner. He plays honestly — he never looks at face-down cards — and rather well. Press ESC to take the computer back |
 | **1998 happens to you** | Pure-chance era events: chain letters arrive, a popup declares you the 1,000,000th visitor, someone picks up the phone mid-download, Windows finds hardware that does not exist, and — rarely, honestly — a blue screen. An improper shutdown earns you ScanDisk at boot |
 | **Languages** | Full English and Traditional Chinese UI — menus, dialogs, Help library, encyclopedia and the assistant. Switch in Control Panel → Regional Settings |
 
@@ -58,7 +58,7 @@ dependencies — the whole OS is hand-written HTML/CSS/JS inside a Swift + WKWeb
 | Path | What |
 |---|---|
 | `native/main.swift` | AppKit shell: WKWebView, localhost server, web-fetch/render bridge, persistence, export panel |
-| `web/js/` | The operating system — window manager, VFS, i18n layer, BOB (`autopilot.js`), era events (`events.js`) |
+| `web/js/` | The operating system — window manager, VFS, i18n layer, BOB (`autopilot.js` + `bob-*.js`), era events (`events.js`) |
 | `web/js/apps/` | One file per program, 68 of them |
 | `devserver.py` | Dev loop: serves `web/` at `localhost:8098` for browser iteration |
 | `build.sh` | Compiles and signs `Windows 98.app` (ad hoc) |
@@ -105,7 +105,7 @@ open "Windows 98.app"
 | **軟體** | Office 套件、有貓咪助手的 WordPad、即時公式試算表、小畫家、照片捏捏樂、作曲家 98 音序器、MegaAmp、SurrealPlayer（它一定會重新緩衝）、含佇列與一台永遠卡紙印表機的列印管線 |
 | **遊戲** | 踩地雷、接龍、新接龍、傷心小棧、有多球模式的彈珠台、有飢餓傳說的滑雪遊戲、**走廊 98**（軟體渲染的光線投射 FPS）、雷霆之翼 98（有火力晶片和魔王的縱向捲軸射擊）、疊疊樂，以及 DOS 模式的 SNAKE、GORILLA 和真的能寫程式的 QBasic |
 | **Claude 桌面版 98** | 被移植回 27 年前的 AI 助手：啟動程式、算數學、讀寫真實檔案、搜尋小小網路，並以引以為傲的 28.8k 速度串流回覆 |
-| **託管 98** | 把電腦交給幽靈使用者 BOB：游標帶著人味飄移，身懷 29 項專家技能 — 用真推理贏踩地雷、蜘蛛接龍收整套、新接龍算兩步、疊疊樂消行、用尋路演算法獵走廊 98 的黏液怪 — 還會打錯字然後懊悔地退格。按 ESC 隨時拿回電腦 |
+| **託管 98** | 把電腦交給有記憶的幽靈使用者 BOB。他坐下來會先想好幾件要做的事，用當年的方式開程式（桌面圖示、開始功能表、執行），而且一件事會牽出下一件：贏了就去跟 Dave 炫耀，輸了就寫進日記，媽媽會提醒他回信給 Carol 阿姨。他記得自己的紀錄，一直輸會玩膩，心裡的話顯示在橫幅下方。他玩得很老實 — 從不偷看蓋著的牌 — 而且玩得不錯。按 ESC 隨時拿回電腦 |
 | **1998 會找上你** | 純機率時代事件：連鎖信寄達、彈窗宣布你是第 1,000,000 位訪客、下載到一半有人拿起電話、Windows 找到不存在的硬體，還有 — 很少、但誠實地 — 藍畫面。不正常關機，開機就是 ScanDisk |
 | **語言** | 完整的英文與繁體中文介面 — 選單、對話方塊、說明文件庫、百科全書與助手。在 控制台 → 地區設定 切換 |
 
@@ -125,7 +125,7 @@ open "Windows 98.app"
 | 路徑 | 內容 |
 |---|---|
 | `native/main.swift` | AppKit 外殼：WKWebView、localhost 伺服器、網頁抓取/渲染橋接、持久化、匯出面板 |
-| `web/js/` | 作業系統本體 — 視窗管理、虛擬檔案系統、i18n 層、BOB（`autopilot.js`）、時代事件（`events.js`） |
+| `web/js/` | 作業系統本體 — 視窗管理、虛擬檔案系統、i18n 層、BOB（`autopilot.js` 與 `bob-*.js`）、時代事件（`events.js`） |
 | `web/js/apps/` | 一個程式一個檔案，共 68 個 |
 | `devserver.py` | 開發迴圈：在 `localhost:8098` 提供 `web/`，方便瀏覽器迭代 |
 | `build.sh` | 編譯並簽署 `Windows 98.app`（ad hoc） |

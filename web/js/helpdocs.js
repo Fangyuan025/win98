@@ -22,9 +22,11 @@ W98.HelpTopics = {
     </ul>
     <p>Good first stops: Minesweeper, the MS-DOS Prompt (type <b>HELP</b>), Internet Explorer,
     and Claude Desktop 98 on the desktop.</p>
-    <p><b>Autopilot 98</b> (Start menu) hands the machine to BOB, a ghost user who opens programs
-    from the Start menu, types diary entries with real typos, browses the web (dialing up first if
-    needed), chats with Claude, doodles in Paint and plays a genuinely competent game of Minesweeper (flags and all) — and cleans up his own windows.
+    <p><b>Autopilot 98</b> (Start menu) hands the machine to BOB, a ghost user with a memory. He sits down
+    with a short list of things to do, remembers his records and tries to beat them, answers what his pals
+    actually said, writes back to Aunt Carol, and gets tired of a game when he keeps losing it. His diary
+    (<b>bob diary.txt</b> in My Documents) is about what really happened that day. What he is thinking shows
+    under the Autopilot banner. He only tidies windows he opened himself; yours stay as you left them.
     Press <b>ESC</b> at any time and the computer is instantly yours again.</p>`],
 
   shortcuts: ["Keyboard shortcuts", `

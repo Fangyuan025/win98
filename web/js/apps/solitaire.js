@@ -462,7 +462,7 @@ W98.Apps.solitaire = {
 
     deal();
     /* read-only state for Autopilot's eyes (interaction stays in the UI) */
-    win._sol = { state: () => state };
+    win._sol = { state: () => state, draw: () => draw3 ? 3 : 1 };
     return win;
   }
 };

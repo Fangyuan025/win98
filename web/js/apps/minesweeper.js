@@ -375,7 +375,7 @@ W98.Apps.minesweeper = {
     });
 
     newGame();
-    win._mine = { state: () => ({ won, dead }) };
+    win._mine = { state: () => ({ won, dead, w: dims.w, h: dims.h, mines: dims.m, time }) };
     return win;
   }
 };

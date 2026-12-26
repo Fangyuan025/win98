@@ -455,5 +455,5 @@ const Taskbar = W98.Taskbar = (() => {
     return b ? b.getBoundingClientRect() : null;
   }
 
-  return { init, toggleStart, taskbarProps, buttonRect, trayIcons: () => $("#tray-icons") };
+  return { init, toggleStart, taskbarProps, buttonRect, menuTree: startItems, trayIcons: () => $("#tray-icons") };
 })();

@@ -346,7 +346,9 @@ W98.Apps.hearts = {
     });
 
     newGame();
-    win._hearts = { state: () => ({ phase, turn, hand: hands && hands[0], passCount: passSel ? passSel.length : 0 }) };
+    win._hearts = { state: () => ({ phase, turn, hand: hands && hands[0], passCount: passSel ? passSel.length : 0,
+      trick: trick || [], broken: heartsBroken, first: !!tricksTaken && tricksTaken.every(t => !t.length),
+      counts: hands ? hands.map(h => h.length) : [], points: roundScores || [0, 0, 0, 0], totals: scores }) };
     return win;
   }
 };

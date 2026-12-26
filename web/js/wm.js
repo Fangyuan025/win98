@@ -187,7 +187,7 @@ kk....kk`, Icons.P, 1),
         animZoom(from, rect, () => { elWin.style.visibility = ""; });
       }
       win.z = ++zTop;
-      elWin.style.zIndex = win.z;
+      elWin.style.zIndex = win.modal ? 8001 : win.z;   /* a modal must never sink under its own shield */
       wins.forEach(w => w.el.classList.toggle("focused", w === win));
       W98.bus.emit("win-focus", win);
       if (opts.onFocus) opts.onFocus();
@@ -406,7 +406,7 @@ kk....kk`, Icons.P, 1),
       });
       win.el.style.width = "auto"; win.el.style.height = "auto";
       win.el.style.minWidth = (o.width || 280) + "px";
-      win.el.style.zIndex = 8001;
+      win.modal = true; win.el.style.zIndex = 8001;
       $(".titlebar img", win.el).style.display = "none";
       const bodyRow = el("div", { class: "msgbox-body" });
       if (iconName) {
