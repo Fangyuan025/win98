@@ -56,6 +56,7 @@ W98.Apps.run = {
       calendar: "calendar", cal: "calendar", stickies: "stickies", note: "stickies",
       intl: "regional", regional: "regional", language: "regional", "intl.cpl": "regional",
       corridor: "corridor", doom: "corridor", fps: "corridor",
+      doudizhu: "doudizhu", ddz: "doudizhu", landlord: "doudizhu", thunder: "thunder", "thunder.exe": "thunder",
       composer: "composer", tracker: "composer",
       megademo: "megademo", demo: "megademo",
       tv: "tv98", tv98: "tv98", deskpet: "deskpet", pet: "deskpet", tamago: "deskpet",

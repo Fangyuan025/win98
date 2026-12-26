@@ -43,6 +43,7 @@ W98.Apps = W98.Apps || {};
     notepad: ["notepad"], calculator: ["calc", "calculator"], calc: ["calc"],
     paint: ["paint", "mspaint"], wordpad: ["wordpad"], minesweeper: ["minesweeper", "mines"],
     solitaire: ["solitaire"], freecell: ["freecell"], hearts: ["hearts"],
+    doudizhu: ["dou dizhu", "doudizhu", "landlord"], thunder: ["thunder wing", "thunder"],
     pinball: ["pinball"], stackz: ["stackz", "tetris"], worm: ["worm", "snake game"],
     ski: ["ski", "powder hill"], wallball: ["wallball"],
     ie: ["internet", "browser", "internet explorer", "web"], mail: ["mail", "email"],
@@ -275,7 +276,7 @@ W98.Apps = W98.Apps || {};
   }
 
   /* ---------- zh-TW: understand Chinese, answer in Chinese ---------- */
-  const ZH_APPS = { "\u5c0f\u756b\u5bb6": "paint", "\u8a18\u4e8b\u672c": "notepad", "\u5c0f\u7b97\u76e4": "calc",
+  const ZH_APPS = { "\u9b25\u5730\u4e3b": "doudizhu", "\u96f7\u9706": "thunder", "\u5c0f\u756b\u5bb6": "paint", "\u8a18\u4e8b\u672c": "notepad", "\u5c0f\u7b97\u76e4": "calc",
     "\u8e29\u5730\u96f7": "minesweeper", "\u63a5\u9f8d": "solitaire", "\u5f48\u73e0\u53f0": "pinball",
     "\u767e\u79d1": "encarta", "\u6a94\u6848\u7e3d\u7ba1": "explorer", "\u700f\u89bd\u5668": "ie",
     "\u8a08\u7b97\u6a5f": "calc", "\u90f5\u4ef6": "mail", "\u97f3\u6a02": "megaamp" };

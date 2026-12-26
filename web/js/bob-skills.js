@@ -150,6 +150,54 @@
     await leave(w, 0.9);
   } });
 
+  /* ---- Dou Dizhu: bids on how often he would win, then plays every idea out in his head ---- */
+  teach("doudizhu", { minutes: 6, run: async () => {
+    const w = await open("doudizhu"); if (!w || !w._ddz) return; const D = W98.Ddz, st = () => w._ddz.state(), names = st().names, els = () => kids(w, ".ddz-mine"); let hands = 0, booms = 0, told = "";
+    const btn = (n) => kids(w, ".ddz-btns button").find(b => !b.disabled && label(n)(b)), once = (k, t) => { if (told !== k) { told = k; say(t); } };
+    /* pick exactly these ranks up: neighbours with one sweep, strays one by one */
+    const pickUp = async (ranks) => {
+      for (let tries = 0; tries < 4; tries++) {
+        const s = st(), want = new Set(), need = ranks.slice(); s.hand.forEach((c, i) => { const k = need.indexOf(c.r); if (k >= 0) { need.splice(k, 1); want.add(i); } });
+        const up = new Set(s.hand.map((c, i) => s.picked.includes(c) ? i : -1).filter(i => i >= 0)), flip = s.hand.map((_, i) => i).filter(i => want.has(i) !== up.has(i)); if (!flip.length) return true;
+        for (let i = 0; i < flip.length;) {
+          let j = i; while (j + 1 < flip.length && flip[j + 1] === flip[j] + 1) j++; const a = els()[flip[i]], b = els()[flip[j]]; if (!a || !b) break;
+          if (j - i >= 2 && await aim(a)) { const q = K.spotOn(b); if (!q) break; press(); await sleep(rnd(50, 110)); await moveTo(q.x, q.y, 16, true); await sleep(rnd(40, 100)); release(); } else for (let k = i; k <= j; k++) { await click(els()[flip[k]], { quick: true }); await sleep(rnd(20, 110)); }
+          await sleep(rnd(40, 160)); i = j + 1;
+        }
+      }
+      return false;
+    };
+    for (;;) {
+      check(); beat(); const s = st();
+      if (s.phase === "over") {
+        await sleep(rnd(500, 1100)); const r = s.result, ally = s.lord !== 0 && r.won && s.left[0]; hands++;
+        say(ally ? L("thank you, " + names[3 - s.lord].toLowerCase(), "謝啦，" + names[3 - s.lord]) : Mind.played("doudizhu", { won: r.won, score: r.won ? r.points : null, unit: L(" points", " 分") })); if (ally) Mind.played("doudizhu", { won: true, score: r.points, unit: L(" points", " 分") });
+        const d = await until(() => dialog(/Next Hand|下一局/), 4000), more = !tired() && hands < 5 && (chance(0.55) || Mind.again(r.won)); if (d) await answer(d, more ? "Next Hand" : "Close"); if (!more) break; booms = 0; told = ""; await sleep(500); continue;
+      }
+      if (s.phase === "idle") { if (!await menu(w, "Game", "New Game")) break; continue; }
+      if (s.bombs > booms) { booms = s.bombs; if (s.last && s.last.seat !== 0) say(pick([L("of course " + names[s.last.seat].toLowerCase() + " has a bomb", "果然，" + names[s.last.seat] + " 有炸彈"), L("oh no", "完了")])); }
+      if (s.turn !== 0 || !/bid|play/.test(s.phase)) { await sleepReal(130); continue; }
+      await focusOn(w);
+      if (s.phase === "bid") {
+        await sleep(rnd(700, 1700)); const p = B.ddzBid(s.hand.map(c => c.r)); let n = p >= 0.5 ? 3 : p >= 0.44 ? 2 : p >= 0.39 ? 1 : 0; if (n <= s.high) n = 0; trace("ddz: bid " + n + " at " + Math.round(p * 100) + "%");
+        if (n === 3) say(L("oh, i want this one", "這手牌我要了")); else if (!n && p < 0.25) say(L("no. absolutely not", "這牌不行")); await click(btn(n ? String(n) : "No bid")); await until(() => st().turn !== 0 || st().phase !== "bid", 2500); continue;
+      }
+      if (s.lord === 0 && !s.seen.length) { once("lord", L("me against both of you, then", "那就我一個打你們兩個")); await sleep(rnd(1100, 2200)); }
+      const known = s.bottom.filter(b => !s.seen.includes(b)).map(b => b.r), foe = (a, b) => (a === s.lord) !== (b === s.lord);
+      const brain = B.ddz({ hand: s.hand.map(c => c.r), seat: 0, lord: s.lord, last: s.last, left: s.left, played: s.seen.map(c => c.r), lordHas: known, passed: s.passes.filter(p => foe(p.seat, p.by) && (p.t === "1" || p.t === "2")) }); let r; do { r = brain.run(12); await sleepReal(4); } while (!r.done);
+      if (r.options > 1) await ponder(r.edge < 0.12); else await sleep(rnd(150, 500)); if (r.hope < -0.8 && s.left[0] > 4) once("bad", L("this is not going well", "情況不妙"));
+      const n0 = s.left[0];
+      if (!r.move) { if (chance(0.85)) await click(btn("I Pass")); else await tap(w, "p"); }
+      else {
+        if (/[bR]/.test(r.move.t)) say(r.move.t === "R" ? L("goodbye", "再見了") : L("boom", "炸！")); else if (n0 === D.cards(r.move)) say(L("and that's all of them", "全部出完"));
+        if (await pickUp(D.ranksOf(r.move))) { await sleep(rnd(80, 320)); const how = Math.random(); if (how < 0.7 || !(await aim(els()[0]))) await click(btn("Play Cards")); else if (how < 0.9) { press(2); await sleep(70); release(); } else await tap(w, "Enter"); }
+      }
+      if (!await until(() => { const q = st(); return q.turn !== 0 || q.phase === "over" || q.left[0] < n0; }, 1600, 60)) { trace("ddz: refused " + JSON.stringify(r.move) + " picked " + st().picked.map(c => c.r) + " of " + st().hand.map(c => c.r) + " turn " + st().turn); const hb = btn("I Pass"); if (hb) await click(hb); else { await click(btn("Hint")); await sleep(300); await click(btn("Play Cards")); } }
+      booms = st().bombs;
+    }
+    await linger(500, 1200); await leave(w, 0.9);
+  } });
+
   /* ---- Minesweeper: exact odds; flags as he goes; clicks the number when it is satisfied ---- */
   teach("mine", { minutes: 4, run: async () => {
     const w = await open("minesweeper"); if (!w || !w._mine) return;
@@ -186,7 +234,7 @@
 
   /* ================================ arcade ================================ */
   /* the "play again?" box, answered according to how he feels */
-  const rematch = async (won) => { const d = await until(() => dialog(/again\?/i), 2600); const yes = !tired() && Mind.again(won); if (d) { await answer(d, yes ? "Yes" : "No"); await sleep(350); } return !!d && yes; };
+  const rematch = async (won) => { const d = await until(() => dialog(/again\?|再.{0,6}嗎？/i), 2600); const yes = !tired() && Mind.again(won); if (d) { await answer(d, yes ? "Yes" : "No"); await sleep(350); } return !!d && yes; };
 
   teach("stackz", { minutes: 4, run: async () => {
     const w = await open("stackz"); if (!w || !w._stk) return; const st = () => w._stk.state();

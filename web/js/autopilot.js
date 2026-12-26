@@ -358,7 +358,7 @@ W98.Autopilot = (() => {
   }
 
   /* ---------- opening a program, one of the ways people did ---------- */
-  const RUNNABLE = { calc: "calc", notepad: "notepad", paint: "mspaint", minesweeper: "winmine", solitaire: "sol", freecell: "freecell", hearts: "mshearts", regedit: "regedit", charmap: "charmap", wordpad: "wordpad", dos: "command", defrag: "defrag" };
+  const RUNNABLE = { calc: "calc", notepad: "notepad", paint: "mspaint", minesweeper: "winmine", solitaire: "sol", freecell: "freecell", hearts: "mshearts", doudizhu: "ddz", regedit: "regedit", charmap: "charmap", wordpad: "wordpad", dos: "command", defrag: "defrag" };
   const APPLET = { display: "Display", themes: "Desktop Themes", datetime: "Date/Time", mouse: "Mouse", sounds: "Sounds", sysprops: "System", regional: "Regional Settings" };
   function desktopIcon(id) {
     return [...document.querySelectorAll("#desktop .dicon")].find(d => { const k = d.dataset.key; if (k === id) return true; if (!k.startsWith("fs:")) return false; try { return FS.readFile(FS.DESKTOP + "/" + k.slice(3)) === "app:" + id; } catch (e) { return false; } });

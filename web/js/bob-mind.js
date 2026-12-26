@@ -33,15 +33,15 @@ W98.BobMind = (() => {
   const minutes = () => (Date.now() - t0) / 60000;
 
   const GAMES = {
-    mine: ["minesweeper", "踩地雷"], solitaire: ["solitaire", "接龍"], freecell: ["freecell", "新接龍"], hearts: ["hearts", "傷心小棧"], spider: ["spider", "蜘蛛接龍"],
+    mine: ["minesweeper", "踩地雷"], solitaire: ["solitaire", "接龍"], freecell: ["freecell", "新接龍"], hearts: ["hearts", "傷心小棧"], spider: ["spider", "蜘蛛接龍"], doudizhu: ["dou dizhu", "鬥地主"],
     stackz: ["stackz", "疊疊樂"], worm: ["worm", "貪吃蟲"], ski: ["the ski game", "滑雪"], pinball: ["pinball", "彈珠台"], wallball: ["wallball", "WallBall"],
     corridor: ["corridor", "走廊 98"], thunder: ["thunder wing", "雷霆之翼"] };
   const gname = (id) => GAMES[id] ? L(GAMES[id][0], GAMES[id][1]) : id;
 
-  const CAT = { mine: "cards", solitaire: "cards", freecell: "cards", hearts: "cards", spider: "cards", stackz: "arcade", worm: "arcade", ski: "arcade", pinball: "arcade", wallball: "arcade", corridor: "arcade", thunder: "arcade",
+  const CAT = { mine: "cards", solitaire: "cards", freecell: "cards", hearts: "cards", spider: "cards", doudizhu: "cards", stackz: "arcade", worm: "arcade", ski: "arcade", pinball: "arcade", wallball: "arcade", corridor: "arcade", thunder: "arcade",
     diary: "write", wordpad: "write", mail: "people", chat: "people", claude: "people", bbs: "people", browse: "web", encarta: "learn", dos: "tinker", calc: "tinker", explorer: "tinker", desktop: "tinker", explore: "tinker",
     paint: "make", composer: "make", photogoo: "make", sndrec: "make", tv: "rest", music: "rest", idle: "rest" };
-  const BASE = { mine: 3, solitaire: 2.4, freecell: 1.6, hearts: 1.8, spider: 1.4, stackz: 1.8, worm: 1.2, ski: 1.6, pinball: 1.6, wallball: 1.5, corridor: 1.3, thunder: 1.7,
+  const BASE = { mine: 3, solitaire: 2.4, freecell: 1.6, hearts: 1.8, spider: 1.4, doudizhu: 2.2, stackz: 1.8, worm: 1.2, ski: 1.6, pinball: 1.6, wallball: 1.5, corridor: 1.3, thunder: 1.7,
     diary: 2.4, wordpad: 1.3, mail: 2.4, chat: 2.2, claude: 1.8, bbs: 1, browse: 3, encarta: 2, dos: 1.4, calc: 1, explorer: 1, desktop: 1, explore: 3, paint: 2.2, composer: 1, photogoo: 1, sndrec: 0.7, tv: 1.6, music: 1.2, idle: 0.8 };
 
   /* ---------- what next? ---------- */

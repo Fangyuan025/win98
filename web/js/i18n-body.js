@@ -379,6 +379,30 @@ W98.I18N_BODY_ZH = {
   "(Next time, use the Start menu to shut down. It remembers.)": "（下次請用開始功能表關機。它都記得。）",
   "Press any key to skip.": "按任意鍵跳過。",
 
+  /* ---- Dou Dizhu ---- */
+  "Dou Dizhu": "鬥地主", "About Dou Dizhu": "關於鬥地主", "Combinations": "牌型", "Card Counter": "記牌器", "Hint": "提示", "Statistics...": "統計資料...",
+  "Fight the Landlord, for one person": "一個人的鬥地主，", "and two regulars who never leave.": "以及兩位從不離開的牌友。",
+  "I Pass": "不出", "Play Cards": "出牌", "No bid": "不叫", "Bidding": "叫分中", "Landlord: ": "地主: ", "Stakes: ": "倍數: ", "Won: ": "獲勝: ", " is the landlord": " 是地主", "You are the landlord": "您是地主", "You": "您",
+  "Nobody wants it. Dealing again.": "沒有人叫分，重新發牌。", "Nothing of yours beats that.": "您沒有牌大得過。", "Pick some cards first.": "請先選牌。", "That does not beat what is on the table.": "大不過桌上的牌。", "That is not a combination.": "這不是合法的牌型。",
+  "StarDust: hurry up, the flowers are wilting": "StarDust: 快點啊，我等到花兒都謝了", "Press F2 to deal": "按 F2 發牌",
+  "BOMB!": "炸彈！", "ROCKET!": "王炸！", "PLANE": "飛機", "LONG RUN": "長順", "SPRING!": "春天！",
+  "You win!": "您贏了！", "You lose.": "您輸了。", "The landlord wins": "地主獲勝", "The farmers win": "農民獲勝", "Winning bid": "叫分", "Bombs and rockets": "炸彈與王炸", "Spring": "春天", "You were the landlord": "您是地主", "This hand": "本局", "Total score": "總分", "Next Hand": "下一局",
+  "Hands played: ": "已玩局數: ", "As landlord: ": "當地主: ", "Best hand: ": "單局最高: ", "Total: ": "總分: ",
+  "Three players, one deck, both jokers. Bid 1, 2 or 3 for the right to be the landlord: he takes the three spare cards and leads, and the other two gang up on him. The first player with no cards left wins for his side.\n\nBeat the last play with the same kind of cards, only higher, or pass. When both others pass, you lead anything you like.\n\nCards rank 3 up to K, A, 2, small joker, big joker.\n\nClick cards to pick them up, or drag across several. Right-click plays them. Enter plays, P passes, H is a hint, Esc puts them down.":
+    "三個人、一副牌、兩張鬼牌。叫 1、2 或 3 分搶當地主：地主拿走三張底牌並且先出，另外兩位農民聯手對付他。誰先出完牌，那一方就贏。\n\n要用同一種牌型、更大的牌壓過上家，或者選擇不出。另外兩家都不出時，由您任意出牌。\n\n大小順序是 3 到 K、A、2、小王、大王。\n\n點一下選牌，或按住拖過好幾張。右鍵出牌。Enter 出牌、P 不出、H 提示、Esc 全部放下。",
+  "Single, pair, triple\nTriple with one card or with a pair:  777+4   777+44\nRun of five or more:  5 6 7 8 9   (no 2s, no jokers)\nRun of three or more pairs:  33 44 55\nPlane, two or more triples in a row:  888 999\nPlane with as many singles, or as many pairs:  888 999 + 3 5\nFour with two singles or two pairs:  6666 + 3 9   (not a bomb)\nBomb, four of a kind: beats anything but a higher bomb\nRocket, both jokers: beats everything\n\nEvery bomb or rocket doubles the stakes. So does a spring: winning before the other side has played a card.":
+    "單張、對子、三張\n三帶一、三帶一對:  777+4   777+44\n順子，五張以上:  5 6 7 8 9   （不含 2 和王）\n連對，三對以上:  33 44 55\n飛機，兩組以上連續的三張:  888 999\n飛機帶翅膀，帶同數量的單張或對子:  888 999 + 3 5\n四帶二，帶兩張單牌或兩對:  6666 + 3 9   （不算炸彈）\n炸彈，四張相同: 除了更大的炸彈，什麼都能壓\n王炸，大小王: 什麼都能壓\n\n每個炸彈或王炸讓倍數加倍。春天也加倍: 對方一張牌都沒出就贏了。",
+
+  /* ---- Thunder Wing 98 ---- */
+  "Thunder Wing 98": "雷霆之翼 98", "About Thunder Wing 98": "關於雷霆之翼 98", "Original craft, original goons.": "原創戰機，原創嘍囉。", "Best played leaning forward.": "身體前傾時效果最佳。",
+  "Arrows move. SPACE fires (hold it). B drops a bomb — it clears every bullet and hurts everything on screen.\n\nP chips upgrade your guns, L is a spare craft, B is a spare bomb. Chain kills for a combo multiplier — it resets if you go quiet.\n\nEach level teaches the sky a new trick: sweeps, snake columns, flankers, divers, armored tanks, drifting mines. A three-phase boss guards every exit.\n\nThe sky scrolls forever. So did 1998.":
+    "方向鍵移動，按住空白鍵射擊。B 投下炸彈，清除所有子彈並重創畫面上的一切。\n\nP 晶片升級火力，L 是備用戰機，B 是備用炸彈。連續擊墜會累積倍率，停手就歸零。\n\n每一關天空都會學會新花招：橫掃、蛇形縱隊、側翼、俯衝、裝甲車、漂浮水雷。每關出口都有一個三階段魔王把守。\n\n天空永遠在捲動。1998 年也是。",
+
+  "Your wing goes down over the ocean.": "您的戰機墜入海中。",
+  "Level: ": "關卡: ",
+  "High score: ": "最高分: ",
+  "Fly again?": "再飛一次嗎？",
+
   /* ---- Autopilot 98 ---- */
   "AUTOPILOT — BOB is using this computer. Press ESC to take it back.":
     "託管中 — BOB 正在使用這台電腦。按 ESC 即可取回。",

@@ -227,8 +227,8 @@
     "HyperTerminal & the BBS": "超級終端機與 BBS", "PageCrafter — build your homepage": "網頁工匠 — 打造你的首頁",
     "Music & audio": "音樂與音效", "Paint & PhotoGoo": "小畫家與照片捏捏樂", "MEGADEMO 98 & screensavers": "MEGADEMO 98 與螢幕保護程式",
     "WordPad & Pixel": "WordPad 與 Pixel", "Spreadsheet (Excel 98)": "試算表 (Excel 98)", "Word & PowerPoint": "Word 與 PowerPoint",
-    "Games — where everything is": "遊戲 — 全部都在這裡", "FreeCell & Hearts": "新接龍與傷心小棧",
-    "Powder Hill, WallBall, Worm & Stackz": "粉雪坡、打磚塊、貪食蟲與疊疊樂", "MS-DOS games & QBasic": "MS-DOS 遊戲與 QBasic",
+    "Games — where everything is": "遊戲 — 全部都在這裡", "FreeCell, Hearts & Dou Dizhu": "新接龍、傷心小棧與鬥地主",
+    "Powder Hill, WallBall, Worm, Stackz & Thunder Wing": "粉雪坡、打磚塊、貪食蟲、疊疊樂與雷霆之翼", "MS-DOS games & QBasic": "MS-DOS 遊戲與 QBasic",
     "Files, folders & the Recycle Bin": "檔案、資料夾與資源回收筒", "MS-DOS Prompt — full command list": "MS-DOS 命令提示字元 — 完整指令清單",
     "Tips & secrets": "秘訣與彩蛋", "About this recreation": "關於這個復刻版", "MS-DOS Prompt": "MS-DOS 命令提示字元",
 

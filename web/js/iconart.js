@@ -1229,6 +1229,19 @@
     x.fillStyle = "#c00000"; x.fillRect(24, 10, 4, 4);   // stamp
     x.strokeStyle = "#800000"; x.strokeRect(24.5, 10.5, 3, 3);
   };
+  draws.doudizhu = x => {
+    const card = (cx, cy, rot, col, mark) => {
+      x.save(); x.translate(cx, cy); x.rotate(rot);
+      x.fillStyle = "#000"; rr(x, -7, -10, 14, 20, 2); x.fill();
+      x.fillStyle = "#fff"; rr(x, -6, -9, 12, 18, 1.5); x.fill();
+      x.fillStyle = col; x.font = "bold 9px Arial"; x.textAlign = "center"; x.fillText(mark, 0, 5); x.restore();
+    };
+    card(9, 20, -0.35, "#000", "2"); card(23, 20, 0.35, "#c00000", "A"); card(16, 20, 0, "#c00000", "★");
+    x.fillStyle = "#101018"; x.beginPath(); x.arc(16, 11, 9, Math.PI, 0); x.closePath(); x.fill();      /* the hat */
+    x.fillStyle = "#30304a"; x.fillRect(5, 10, 22, 3);
+    x.strokeStyle = "#48486a"; x.lineWidth = 1; [-5, 0, 5].forEach(d => { x.beginPath(); x.moveTo(16, 2.5); x.quadraticCurveTo(16 + d * 1.2, 5, 16 + d * 1.5, 10); x.stroke(); });
+    x.fillStyle = "#e02020"; x.beginPath(); x.arc(16, 2.5, 2.2, 0, 7); x.fill();
+  };
   draws.hearts = x => {
     // fanned cards with a big heart
     const card = (cx, cy, rot) => {

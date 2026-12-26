@@ -473,6 +473,51 @@ W98.Brains = (() => {
     return wallSafe(atomPaths(st.balls, solid, CS, 2 * Math.max(a, b) + 14), pick.r, pick.c, pick.vert, a, b, CS, lead || 1, 1.5);
   }
 
+  /* ================= Dou Dizhu: deal out what he cannot see, play each idea to the end =================
+     v: { hand:[ranks], seat, lord, last:{seat,m}|null, left:[n×3], played:[ranks everyone has seen],
+          lordHas:[ranks of the turned-up cards not played yet], passed:[{t,n,r,seat}] }. Steps like freecell(). */
+  function ddzWorlds(v, D) {
+    const c = D.count(v.hand), gone = D.count(v.played), pool = []; const fixed = v.lord != null && v.lord !== v.seat ? v.lordHas || [] : [], fx = D.count(fixed);
+    for (let r = D.LO; r <= D.BJ; r++) for (let n = (r >= D.SJ ? 1 : 4) - c[r] - gone[r] - fx[r]; n > 0; n--) pool.push(r);
+    return () => {
+      let best = null, bad = 99;
+      for (let k = 0; k < 5 && bad > 0; k++) {                  /* prefer deals that explain why somebody passed */
+        const p = shuffle(pool.slice()), hs = [0, 1, 2].map(s => s === v.seat ? c : null); let odd = 0;
+        for (const s of [0, 1, 2]) if (s !== v.seat) { const own = s === v.lord ? fixed : []; hs[s] = D.count(own.concat(p.splice(0, v.left[s] - own.length))); }
+        for (const q of v.passed || []) if (hs[q.seat]) for (let r = q.r + 1; r <= (q.t === "1" ? 14 : 13); r++) if (q.t === "1" ? hs[q.seat][r] === 1 : hs[q.seat][r] === 2) { odd++; break; }
+        if (odd < bad) { bad = odd; best = hs; }
+      }
+      return best;
+    };
+  }
+  function ddz(v) {
+    const D = W98.Ddz, c = D.count(v.hand), world = ddzWorlds(v, D); let cands;
+    if (v.last) cands = D.answers(c, v.last.m).concat(null);
+    else cands = D.leads(c, true).map(m => ({ m, x: D.split(D.minus(c, m)).cost + m.r * 0.012 })).sort((a, b) => a.x - b.x).slice(0, 13).map(o => o.m);
+    const now = cands.find(m => m && D.cards(m) === v.hand.length); if (now) return { run: () => ({ done: true, move: now, edge: 99, options: 1 }) };
+    const list = cands.map(m => ({ m, sum: 0 })), friend = (s) => (s === v.lord) === (v.seat === v.lord); let n = 0;
+    const most = list.length === 1 ? 0 : 150;
+    return { run(ms) {
+      const t0 = Date.now();
+      while (n < most) {
+        const w = world(); n++;
+        for (const e of list) {
+          const hs = w.slice(), left = v.left.slice(); let last = v.last, bombs = 0; if (e.m) { hs[v.seat] = D.minus(hs[v.seat], e.m); last = { seat: v.seat, m: e.m }; if (/[bR]/.test(e.m.t)) bombs++; }
+          const r = D.finish(hs, v.lord, (v.seat + 1) % 3, last, 0.12); void left; e.sum += (friend(r.won) ? 1 : -1) * Math.pow(2, Math.min(3, bombs + r.bombs));
+        }
+        if (n === 24) { list.sort((a, b) => b.sum - a.sum); if (list.length > 6) list.length = 6; }        /* stop thinking about the silly ones */
+        if (Date.now() - t0 > ms && n < most) return { done: false };
+      }
+      list.sort((a, b) => b.sum - a.sum); return { done: true, move: list[0].m, options: list.length, edge: list.length > 1 ? (list[0].sum - list[1].sum) / Math.max(1, n) : 99, hope: list[0].sum / Math.max(1, n) };
+    } };
+  }
+  /* how often would he win if he took it? */
+  function ddzBid(hand) {
+    const D = W98.Ddz, rest = [], c = D.count(hand); for (let r = D.LO; r <= D.BJ; r++) for (let n = (r >= D.SJ ? 1 : 4) - c[r]; n > 0; n--) rest.push(r); let w = 0; const N = 160;
+    for (let i = 0; i < N; i++) { const p = shuffle(rest.slice()); if (D.finish([D.count(hand.concat(p.slice(0, 3))), D.count(p.slice(3, 20)), D.count(p.slice(20))], 0, 0, null, 0.12).won === 0) w++; }
+    return w / N;
+  }
+
   /* ================= mazes: next cell on the shortest way there ================= */
   function route(map, sx, sy, goal) {
     const open = (x, y) => { const c = map[y] && map[y][x]; return c !== undefined && c !== "#" && c !== "=" && c !== "%"; }, k = (x, y) => y * 64 + x, prev = new Map([[k(sx, sy), null]]), q = [[sx, sy]];
@@ -481,5 +526,5 @@ W98.Brains = (() => {
     return null;
   }
 
-  return { mineOdds, klondike, kSig, kApply, kClone, kMoves, freecell, spider, SW, spiderSig, spiderApply, heartsLegal, heartsPolicy, heartsPass, hearts, stackz, stackDrops: drops, worm, ski, wallball, wallGo, atomPaths, route };
+  return { mineOdds, klondike, kSig, kApply, kClone, kMoves, freecell, spider, SW, spiderSig, spiderApply, heartsLegal, heartsPolicy, heartsPass, hearts, stackz, stackDrops: drops, worm, ski, wallball, wallGo, atomPaths, route, ddz, ddzBid };
 })();

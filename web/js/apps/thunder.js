@@ -251,8 +251,8 @@ W98.Apps.thunder = {
           if (win.closed) return;
           WM.msgbox({
             title: "Thunder Wing 98", icon: "info",
-            text: "Your wing goes down over the ocean.\n\nScore: " + score + "\nLevel: " + level +
-              "\nHigh score: " + Math.max(high, score) + "\n\nFly again?",
+            text: W98.tr("Your wing goes down over the ocean.") + "\n\n" + W98.tr("Score: ") + score + "\n" + W98.tr("Level: ") + level +
+              "\n" + W98.tr("High score: ") + Math.max(high, score) + "\n\n" + W98.tr("Fly again?"),
             buttons: ["Yes", "No"]
           }).then(r => { if (r === "Yes") newRun(); });
         }, 400);

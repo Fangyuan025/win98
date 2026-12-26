@@ -149,6 +149,8 @@ const FS = W98.FS = (() => {
       ["C:/Windows/mshearts.exe", "app:hearts"],
       ["C:/Windows/sndrec32.exe", "app:sndrec"],
       ["C:/Program Files/Games/freecell.exe", "app:freecell"],
+      ["C:/Program Files/Games/doudizhu.exe", "app:doudizhu"],
+      ["C:/Program Files/Games/thunder.exe", "app:thunder"],
       ["C:/Program Files/Accessories/dialup.exe", "app:dialup"],
       ["C:/Program Files/Internet Mail/mail.exe", "app:mail"],
       /* --- content pack --- */

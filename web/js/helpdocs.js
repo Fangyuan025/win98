@@ -394,11 +394,11 @@ W98.HelpTopics = {
 
   games: ["Games — where everything is", `
     <h2>The games shelf</h2>
-    <p>Start → Programs → Accessories → Games. Fourteen in total:</p>
+    <p>Start → Programs → Accessories → Games. Sixteen in total:</p>
     <ul>
-      <li><b>Cards</b> — Solitaire, FreeCell, Hearts, Spider Solitaire (1/2/4 suits)</li>
+      <li><b>Cards</b> — Solitaire, FreeCell, Hearts, Spider Solitaire (1/2/4 suits), Dou Dizhu</li>
       <li><b>Classics</b> — Minesweeper, Star Pilot Pinball</li>
-      <li><b>Arcade</b> — Powder Hill (ski), WallBall, Worm 98, Stackz</li>
+      <li><b>Arcade</b> — Powder Hill (ski), WallBall, Worm 98, Stackz, Thunder Wing 98</li>
       <li><b>3D</b> — CORRIDOR 98 (on the desktop)</li>
       <li><b>MS-DOS</b> — SNAKE, GORILLA, and whatever you write in QBASIC</li>
     </ul>
@@ -424,7 +424,7 @@ W98.HelpTopics = {
       <li>Win for the bouncing cards. You know the ones.</li>
     </ul>`],
 
-  cards: ["FreeCell & Hearts", `
+  cards: ["FreeCell, Hearts & Dou Dizhu", `
     <h2>FreeCell</h2>
     <ul>
       <li>All cards face up; four free cells, four foundations. Numbered deals like the original —
@@ -435,6 +435,15 @@ W98.HelpTopics = {
     <ul>
       <li>Avoid hearts (1 point each) and the Queen of Spades (13). Lowest score wins at 100.</li>
       <li>Pass three cards each round; watch for a shoot-the-moon from Pauline.</li>
+    </ul>
+    <h2>Dou Dizhu</h2>
+    <ul>
+      <li>Bid for the right to be the landlord: three extra cards and the lead, against two farmers
+        who help each other. First side with an empty hand wins.</li>
+      <li>Click cards or <b>drag across them</b>, then <b>right-click</b> or Enter to play. <b>H</b> is a hint,
+        <b>P</b> passes. Help → Combinations lists every legal play.</li>
+      <li>View → Card Counter shows what is still out there, using only cards you have seen.</li>
+      <li>Bombs, rockets and springs each double the stakes. CoolDave knows this.</li>
     </ul>`],
 
   pinball: ["Star Pilot Pinball", `
@@ -448,14 +457,18 @@ W98.HelpTopics = {
       <li>Three balls per mission; the high score survives reboots, pilot.</li>
     </ul>`],
 
-  arcade: ["Powder Hill, WallBall, Worm & Stackz", `
+  arcade: ["Powder Hill, WallBall, Worm, Stackz & Thunder Wing", `
+    <h2>Thunder Wing 98</h2>
+    <p>Arrows fly, hold <b>Space</b> to fire, <b>B</b> spends a bomb. P chips upgrade the guns, and kills in a row
+    multiply the score. Every level ends with a boss who has three moods.</p>
     <h2>Powder Hill</h2>
     <p>Arrows steer, Down tucks for speed, ramps give style points, dogs are friends. The slope gets
     denser the deeper you go — and the local legend about the 2000&nbsp;m mark is accurate, and it
     gets hungrier the longer you outrun it.</p>
     <h2>WallBall</h2>
-    <p>Move the paddle with the mouse, break the wall, keep the ball alive. Precision hitboxes,
-    no cheap deaths.</p>
+    <p>Click to grow a wall from that spot; right-click flips it between vertical and horizontal. An atom
+    that touches a wall while it is still growing costs you a life. Seal off empty space until 75% of the
+    field is solid, and the next level brings one more atom.</p>
     <h2>Worm 98</h2>
     <p>Arrows turn, eat the food, don't eat yourself. One turn per tick — no accidental reversals.</p>
     <h2>Stackz</h2>

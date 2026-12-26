@@ -27,6 +27,7 @@ const Taskbar = W98.Taskbar = (() => {
         ]},
         { label: "Games", icon: "programs", sub: [
           { label: "CORRIDOR 98", icon: "corridor", click: () => W98.launch("corridor") },
+          { label: "Dou Dizhu", icon: "doudizhu", click: () => W98.launch("doudizhu") },
           { label: "FreeCell", icon: "freecell", click: () => W98.launch("freecell") },
           { label: "Hearts", icon: "hearts", click: () => W98.launch("hearts") },
           { label: "Minesweeper", icon: "minesweeper", click: () => W98.launch("minesweeper") },

@@ -686,3 +686,19 @@ input[type=radio]:checked::after {
   border-radius: 50%; background: #000;
 }
 input[type=checkbox]:disabled, input[type=radio]:disabled { background: var(--face); }
+
+/* ---------- Dou Dizhu ---------- */
+.ddz-word { position: absolute; color: #fff; font-weight: 700; text-shadow: 1px 1px #000; white-space: nowrap; pointer-events: none; }
+.ddz-lord { color: #ffe040; }
+.ddz-turn { text-decoration: underline; }
+.ddz-say { font-size: 17px; }
+.ddz-note { font-size: 13px; background: rgba(0,0,0,.45); padding: 3px 10px; }
+.ddz-left { font-size: 20px; z-index: 5; }
+.ddz-few { color: #ff6050; }
+.ddz-btns { position: absolute; left: 0; right: 0; display: flex; justify-content: center; gap: 8px; pointer-events: none; }
+.ddz-btns .btn { pointer-events: auto; min-width: 62px; }
+.ddz-joker { font-size: 9px !important; line-height: 1.02 !important; width: 8px; word-break: break-all; white-space: normal; }
+.ddz-sweep { background: #d8e4ff; }
+.ddz-count { position: absolute; right: 8px; top: 8px; display: grid; grid-template-columns: repeat(8, 19px); background: #004800; border: 1px solid #003000; color: #fff; font-size: 11px; text-align: center; padding: 2px; pointer-events: none; }
+.ddz-count b { display: block; color: #a0d0a0; font-weight: 400; } .ddz-count span { display: block; font-weight: 700; }
+.ddz-shout { position: absolute; left: 50%; top: 45%; transform: translate(-50%, -50%); font-weight: 700; text-shadow: 3px 3px #000, -1px -1px #802000; white-space: nowrap; pointer-events: none; z-index: 50; }
